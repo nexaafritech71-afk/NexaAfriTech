@@ -1315,4 +1315,79 @@ aria-label="Contacter Nexa AfriTech sur WhatsApp">
 </footer>  <script  
     src="script.js"  
     defer>  
-</script>  </body>  </html>
+</script> 
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* DIAPORAMA AUTOMATIQUE */
+
+    const slides = document.querySelectorAll(".hero-slide");
+    let currentSlide = 0;
+
+    if (slides.length > 1) {
+        setInterval(function () {
+            slides[currentSlide].classList.remove("active");
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+        }, 5000);
+    }
+
+    /* TEXTE QUI S'ÉCRIT AUTOMATIQUEMENT */
+
+    const typingElement = document.getElementById("heroTypingText");
+
+    const phrases = [
+        "Électricité bâtiment",
+        "Froid industriel",
+        "Climatisation",
+        "Courant fort et courant faible",
+        "Installation et maintenance"
+    ];
+
+    let phraseIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+
+    function typeText() {
+
+        const phrase = phrases[phraseIndex];
+
+        if (!deleting) {
+            typingElement.textContent =
+                phrase.substring(0, characterIndex + 1);
+
+            characterIndex++;
+
+            if (characterIndex === phrase.length) {
+                deleting = true;
+                setTimeout(typeText, 1800);
+                return;
+            }
+
+        } else {
+            typingElement.textContent =
+                phrase.substring(0, characterIndex - 1);
+
+            characterIndex--;
+
+            if (characterIndex === 0) {
+                deleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+            }
+        }
+
+        setTimeout(typeText, deleting ? 45 : 85);
+    }
+
+    if (typingElement) {
+        typeText();
+    }
+
+});
+    </script>    
+    
+</body>  
+</html>
