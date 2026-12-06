@@ -130,3 +130,126 @@ if (popupProjet) {
 
 }
   
+/* =====================================
+   LIGHTBOX PHOTOS SERVICES NEXA AFRITECH
+===================================== */
+
+(function () {
+
+    const path = window.location.pathname;
+
+    const isHome =
+        path.endsWith("/") || path.endsWith("/index.html");
+
+    const isElectricite =
+        path.endsWith("/electricite-batiment.html");
+
+    if (!isHome && !isElectricite) return;
+
+    const lightbox = document.createElement("div");
+    lightbox.className = "nexa-lightbox";
+
+    lightbox.innerHTML = `
+        <div class="nexa-lightbox-content">
+
+            <button class="nexa-lightbox-close"
+                aria-label="Fermer">&times;</button>
+
+            <button class="nexa-lightbox-prev"
+                aria-label="Photo précédente">&#10094;</button>
+
+            <img class="nexa-lightbox-image" src="" alt="">
+
+            <button class="nexa-lightbox-next"
+                aria-label="Photo suivante">&#10095;</button>
+
+            <p class="nexa-lightbox-caption"></p>
+
+        </div>
+    `;
+
+    document.body.appendChild(lightbox);
+
+    const image = lightbox.querySelector(".nexa-lightbox-image");
+    const caption = lightbox.querySelector(".nexa-lightbox-caption");
+
+    const close = lightbox.querySelector(".nexa-lightbox-close");
+    const prev = lightbox.querySelector(".nexa-lightbox-prev");
+    const next = lightbox.querySelector(".nexa-lightbox-next");
+
+    let photos = [];
+    let currentIndex = 0;
+
+    function showPhoto(index) {
+        currentIndex = (index + photos.length) % photos.length;
+
+        const photo = photos[currentIndex];
+
+        image.src = photo.currentSrc || photo.src;
+        image.alt = photo.alt || "Photo Nexa AfriTech";
+        caption.textContent = image.alt;
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        image.src = "";
+        document.body.style.overflow = "";
+    }
+
+    document.addEventListener("click", function (event) {
+
+        const photo = event.target.closest(".service-photo");
+
+        if (!photo) return;
+
+        photos = Array.from(
+            document.querySelectorAll(".service-photo")
+        );
+
+        currentIndex = photos.indexOf(photo);
+
+        if (currentIndex < 0) return;
+
+        showPhoto(currentIndex);
+
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+
+    });
+
+    close.addEventListener("click", closeLightbox);
+
+    prev.addEventListener("click", function () {
+        showPhoto(currentIndex - 1);
+    });
+
+    next.addEventListener("click", function () {
+        showPhoto(currentIndex + 1);
+    });
+
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (!lightbox.classList.contains("active")) return;
+
+        if (event.key === "Escape") {
+            event.stopImmediatePropagation();
+            closeLightbox();
+        }
+
+        if (event.key === "ArrowRight") {
+            showPhoto(currentIndex + 1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            showPhoto(currentIndex - 1);
+        }
+
+    }, true);
+
+})();
