@@ -3726,3 +3726,41 @@ body:has(.hero-slideshow) .navbar {
 
 }
     
+
+/* ==================================
+   ANIMATION FLOTTANTE WHATSAPP
+================================== */
+
+.whatsapp {
+    animation: whatsappFloat 2s ease-in-out infinite,
+               whatsappPulse 2s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes whatsappFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes whatsappPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(32, 201, 95, 0.45);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(32, 201, 95, 0);
+    }
+}
+
+/* Respect des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp {
+        animation: none;
+    }
+        }
+    
