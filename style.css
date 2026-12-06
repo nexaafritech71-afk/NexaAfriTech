@@ -3696,3 +3696,19 @@ footer .footer-social-links a:hover {
     }
 }
 
+
+/* =================================
+   MENU TRANSPARENT SUR LE DIAPORAMA
+================================= */
+
+.navbar {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: transparent !important;
+    box-shadow: none !important;
+    z-index: 10000;
+    }
+    
