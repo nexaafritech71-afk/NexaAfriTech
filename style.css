@@ -3801,3 +3801,110 @@ body:has(.hero-slideshow) .navbar {
 }
     
                                  
+/* =================================
+   LIGHTBOX PHOTOS NEXA AFRITECH
+================================= */
+
+.service-photo {
+    cursor: zoom-in;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.service-photo:hover {
+    transform: scale(1.025);
+    filter: brightness(1.06);
+}
+
+.nexa-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 12, 28, 0.96);
+    backdrop-filter: blur(8px);
+}
+
+.nexa-lightbox.active {
+    display: flex;
+}
+
+.nexa-lightbox-content {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    text-align: center;
+}
+
+.nexa-lightbox-image {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 196, 0, 0.8);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+}
+
+.nexa-lightbox-caption {
+    color: white;
+    margin-top: 15px;
+    font-size: 17px;
+}
+
+.nexa-lightbox button {
+    position: absolute;
+    border: none;
+    cursor: pointer;
+    color: #061b3a;
+    background: #ffc400;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    font-size: 27px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nexa-lightbox-close {
+    top: -55px;
+    right: 0;
+}
+
+.nexa-lightbox-prev {
+    top: 50%;
+    left: -60px;
+    transform: translateY(-50%);
+}
+
+.nexa-lightbox-next {
+    top: 50%;
+    right: -60px;
+    transform: translateY(-50%);
+}
+
+@media (max-width: 768px) {
+    .nexa-lightbox {
+        padding: 15px;
+    }
+
+    .nexa-lightbox-image {
+        max-height: 70vh;
+    }
+
+    .nexa-lightbox-prev {
+        left: 5px;
+    }
+
+    .nexa-lightbox-next {
+        right: 5px;
+    }
+
+    .nexa-lightbox button {
+        width: 40px;
+        height: 40px;
+    }
+        }
