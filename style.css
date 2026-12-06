@@ -3765,9 +3765,10 @@ body:has(.hero-slideshow) .navbar {
         }
     
 
+ 
 /* ASSOMBRISSEMENT DES NOUVELLES PHOTOS */
 
 .hero-slide-new img {
     filter: brightness(0.60) saturate(0.85);
-}
-    
+                                      }
+                                 
