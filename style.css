@@ -3771,4 +3771,33 @@ body:has(.hero-slideshow) .navbar {
 .hero-slide-new img {
     filter: brightness(0.60) saturate(0.85);
                                       }
+
+
+    
+/* =================================
+   PHOTOS DES SERVICES ÉLECTRICITÉ
+================================= */
+
+.service-photo {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.renovation-photo {
+    max-width: 750px;
+    height: auto;
+    margin: 25px auto 0;
+}
+
+@media (max-width: 768px) {
+    .service-photo {
+        height: 210px;
+    }
+}
+    
                                  
