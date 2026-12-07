@@ -138,14 +138,36 @@ if (popupProjet) {
 
     const path = window.location.pathname;
 
-    const isHome =
+         const isHome =
         path.endsWith("/") || path.endsWith("/index.html");
 
     const isElectricite =
         path.endsWith("/electricite-batiment.html");
 
-    if (!isHome && !isElectricite) return;
+    const isFroid =
+        path.endsWith("/froid industriel.html");
 
+    const isClimatisation =
+        path.endsWith("/climatisation.html");
+
+    const isCourantFort =
+        path.endsWith("/courant fort.html");
+
+    const isCourantFaible =
+        path.endsWith("/courant faible.html");
+
+    const isGaz =
+        path.endsWith("/cuisinière à gaz.html");
+
+    if (
+        !isHome &&
+        !isElectricite &&
+        !isFroid &&
+        !isClimatisation &&
+        !isCourantFort &&
+        !isCourantFaible &&
+        !isGaz
+    ) return;
     const lightbox = document.createElement("div");
     lightbox.className = "nexa-lightbox";
 
