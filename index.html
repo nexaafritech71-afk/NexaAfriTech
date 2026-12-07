@@ -517,6 +517,13 @@
 
     </div>
 
+    
+        <!-- ALERTE URGENCE ELECTRICITE -->
+        <div class="hero-emergency">
+            <span id="emergencyText"></span><span id="emergencyNumber"></span><a href="tel:+2290162331017" aria-label="Appeler en urgence">📞</a>
+        </div>
+    
+
         </section>
     
     
@@ -1523,6 +1530,44 @@ document.addEventListener("DOMContentLoaded", function () {
         typeText();
     }
 
+    /* ALERTE URGENCE ELECTRICITE - TEXTE ANIME */
+
+    const emergencyText = document.getElementById("emergencyText");
+    const emergencyNumber = document.getElementById("emergencyNumber");
+
+    if (emergencyText && emergencyNumber) {
+
+        const message = "Urgence en Électricité contactez-nous sur";
+        const phone = "+229 01 62 33 10 17";
+
+        let i = 0;
+        let j = 0;
+
+        function typeEmergency() {
+
+            if (i < message.length) {
+
+                emergencyText.textContent += message.charAt(i);
+                i++;
+
+                setTimeout(typeEmergency, 65);
+
+            } else if (j < phone.length) {
+
+                emergencyNumber.textContent += phone.charAt(j);
+                j++;
+
+                setTimeout(typeEmergency, 85);
+
+            }
+
+        }
+
+        typeEmergency();
+
+    }
+    
+    
 });
     </script>    
     
