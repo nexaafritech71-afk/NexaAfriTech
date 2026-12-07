@@ -3970,4 +3970,42 @@ body:has(.hero-slideshow) .navbar {
     }
 
 }
+
+
+/* ======================================
+   ALERTE URGENCE ELECTRICITE
+====================================== */
+
+.hero-emergency {
+    margin-top: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+#emergencyText {
+    color: #e60000;
+}
+
+#emergencyNumber {
+    color: #111111;
+    font-weight: 800;
+    margin-left: 5px;
+}
+
+.hero-emergency a {
+    color: #111111;
+    text-decoration: none;
+    margin-left: 7px;
+    font-size: 20px;
+    display: inline-block;
+}
+
+@media (max-width: 768px) {
+    .hero-emergency {
+        font-size: 14px;
+        margin-top: 14px;
+    }
+        }
+    
     
