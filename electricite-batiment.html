@@ -1231,21 +1231,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* DIAPORAMA AUTOMATIQUE */
     const slides = document.querySelectorAll(".hero-slide");
-         const slides = document.querySelectorAll(".hero-slides .hero-slide");
+         const slides = document.querySelectorAll(".hero-slide");
     let currentSlide = 0;
 
     if (slides.length > 1) {
-
         setInterval(function () {
-
             slides[currentSlide].classList.remove("active");
 
             currentSlide = (currentSlide + 1) % slides.length;
 
             slides[currentSlide].classList.add("active");
-
         }, 5000);
-
     }
 
     /* TEXTE ANIMÉ */
