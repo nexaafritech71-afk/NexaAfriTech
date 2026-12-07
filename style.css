@@ -3908,3 +3908,63 @@ body:has(.hero-slideshow) .navbar {
         height: 40px;
     }
         }
+
+    
+/* ==========================================
+   INFORMATIONS DU LIGHTBOX NEXA AFRITECH
+========================================== */
+
+.nexa-lightbox-details {
+    width: 100%;
+    max-width: 850px;
+    margin: 18px auto 0;
+    padding: 18px 22px;
+    text-align: center;
+    background: #071b38;
+    border: 1px solid #ffc400;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.nexa-lightbox-title {
+    color: #ffc400;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.nexa-lightbox-line {
+    width: 65px;
+    height: 3px;
+    background: #ffc400;
+    margin: 0 auto 12px;
+    border-radius: 5px;
+}
+
+.nexa-lightbox-description {
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Adaptation aux téléphones */
+
+@media (max-width: 768px) {
+
+    .nexa-lightbox-details {
+        margin-top: 12px;
+        padding: 14px;
+    }
+
+    .nexa-lightbox-title {
+        font-size: 19px;
+    }
+
+    .nexa-lightbox-description {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+}
+    
