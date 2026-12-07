@@ -3523,18 +3523,21 @@ footer .footer-social-links a:hover {
     object-position: center;
 }
 
-/* VOILE SOMBRE */
+ 
+/* VOILE SOMBRE - LUMINOSITÉ ÉQUILIBRÉE */
 
 .hero-overlay {
     position: absolute;
     inset: 0;
     z-index: -2;
+
     background: linear-gradient(
         90deg,
-        rgba(4, 18, 40, 0.68),
-        rgba(4, 18, 40, 0.78)
+        rgba(4, 18, 40, 0.30),
+        rgba(4, 18, 40, 0.42)
     );
 }
+    
 
 /* LOGO À GAUCHE */
 
