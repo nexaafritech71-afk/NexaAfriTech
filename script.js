@@ -71,6 +71,18 @@ function ouvrirProjet(projet) {
         image.src = "cuisine-gaz.webp";
     }
 
+ 
+// CUISINIERE A GAZ
+if (projet === "cuisiniere-gaz.webp") {
+    image.src = "cuisiniere-gaz.webp";
+}
+
+// COURANT FORT - ECLAIRAGE
+if (projet === "courant forta4.webp") {
+    image.src = "courant forta4.webp";
+}
+ 
+
     if (projet === "entretien-cuisiniere-gaz") {
         image.src = "entretien-cuisiniere-gaz.webp";
     }
