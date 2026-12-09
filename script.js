@@ -54,11 +54,7 @@ function ouvrirProjet(projet) {
     if (projet === "climatisation") {
         image.src = "climatisation.webp";
     }
-
-    if (projet === "electricite2") {
-        image.src = "electricite2.webp";
-    }
-
+ 
     if (projet === "froid2") {
         image.src = "Froid2.webp";
     }
